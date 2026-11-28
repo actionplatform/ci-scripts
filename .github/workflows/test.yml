@@ -1,0 +1,54 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  languages:
+    name: ${{ matrix.language }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: csharp
+            os: ubuntu-latest
+          - language: elixir
+            os: ubuntu-latest
+          - language: swift
+            os: ubuntu-24.04
+          - language: scala
+            os: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests/fixtures/${{ matrix.language }}
+    steps:
+      - uses: actions/checkout@v5
+      - if: matrix.language == 'csharp'
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 9.0.x
+      - if: matrix.language == 'elixir'
+        uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.18"
+          otp-version: "27"
+      - if: matrix.language == 'swift'
+        uses: vapor/swiftly-action@v0.2
+        with:
+          toolchain: "6.0"
+      - if: matrix.language == 'scala'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: sbt
+      - if: matrix.language == 'scala'
+        uses: sbt/setup-sbt@v1
+      - run: ${{ github.workspace }}/setup.sh
+      - run: ${{ github.workspace }}/check.sh
