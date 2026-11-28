@@ -21,5 +21,13 @@ case "$lang" in
   java) mvn -B -q dependency:resolve ;;
   rust) cargo fetch ;;
   ruby) bundle install --jobs 4 ;;
+  csharp) dotnet restore ;;
+  elixir)
+    mix local.hex --force
+    mix local.rebar --force
+    mix deps.get
+    ;;
+  swift) swift package resolve ;;
+  scala) sbt -batch update ;;
   *)    echo "error: unknown language $lang" >&2; exit 1 ;;
 esac

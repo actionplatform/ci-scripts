@@ -31,6 +31,18 @@ case "$lang" in
   java)   cmds=('mvn -B verify') ;;
   rust)   cmds=('cargo fmt --check' 'cargo clippy -- -D warnings' 'cargo test') ;;
   ruby)   cmds=('bundle exec rubocop' 'bundle exec rspec') ;;
+  csharp) cmds=('dotnet format --verify-no-changes' 'dotnet build --no-restore' 'dotnet test --no-build') ;;
+  elixir)
+    cmds=('mix format --check-formatted')
+    grep -q ':credo' mix.exs 2>/dev/null && cmds+=('mix credo --strict')
+    cmds+=('mix test')
+    ;;
+  swift)
+    cmds=('swift build')
+    [ -f .swift-format ] && cmds+=('swift format lint --strict --recursive .')
+    cmds+=('swift test')
+    ;;
+  scala)  cmds=('sbt -batch scalafmtCheckAll' 'sbt -batch test') ;;
   *)      echo "error: no checks for language $lang" >&2; exit 1 ;;
 esac
 fi

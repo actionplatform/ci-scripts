@@ -14,6 +14,17 @@ The one implementation of Action Platform CI steps. Bash, no dependencies beyond
 | `hooks/` | `pre-commit`, `commit-msg`, `pre-push` — bundled in the `action-platform` CLI, installed into `.git/hooks` by `action-platform install` | — |
 | `lib.sh` | `ap_language`, `ap_type` — read `platform.toml` | — |
 
+Languages: `python`, `go`, `node`, `php`, `java`, `rust`, `ruby`, `csharp`, `elixir`, `swift`, `scala`.
+
+| Language | `setup.sh` | `check.sh` |
+|----------|------------|------------|
+| `csharp` | `dotnet restore` | `dotnet format --verify-no-changes`, `dotnet build`, `dotnet test` |
+| `elixir` | `mix deps.get` | `mix format --check-formatted`, `mix credo --strict` when `mix.exs` lists `:credo`, `mix test` |
+| `swift` | `swift package resolve` | `swift build`, `swift format lint --strict --recursive .` when `.swift-format` exists, `swift test` |
+| `scala` | `sbt update` | `sbt scalafmtCheckAll`, `sbt test` |
+
+`tests/fixtures/<language>` holds a minimal project per new language; the `Test` workflow runs `setup.sh` and `check.sh` on each.
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/actionplatform/ci-scripts/v1/check.sh | bash
 ```
