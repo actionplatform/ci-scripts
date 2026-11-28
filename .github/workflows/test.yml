@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@v7
       - run: tests/lib_test.sh
       - run: tests/publish_test.sh
+      - run: tests/release_test.sh
 
   languages:
     name: ${{ matrix.language }} (${{ matrix.image }})
