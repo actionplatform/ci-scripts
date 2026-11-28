@@ -12,7 +12,7 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: tests/lib_test.sh
       - run: tests/publish_test.sh
 
@@ -39,9 +39,9 @@ jobs:
       run:
         working-directory: tests/fixtures/${{ matrix.language }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - if: matrix.language == 'csharp'
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 9.0.x
       - if: matrix.language == 'elixir'
@@ -54,7 +54,7 @@ jobs:
         with:
           toolchain: "6.0"
       - if: matrix.language == 'scala'
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -62,7 +62,7 @@ jobs:
       - if: matrix.language == 'scala'
         uses: sbt/setup-sbt@v1
       - if: matrix.language == 'kotlin'
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "25"
@@ -97,6 +97,6 @@ jobs:
         shell: bash
         working-directory: tests/fixtures/${{ matrix.language }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: "$GITHUB_WORKSPACE/setup.sh"
       - run: "$GITHUB_WORKSPACE/check.sh"
