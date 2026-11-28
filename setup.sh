@@ -41,7 +41,9 @@ case "$lang" in
     command -v composer >/dev/null || install_composer
     composer install --no-interaction --prefer-dist
     ;;
-  java) mvn -B -q dependency:resolve ;;
+  java|kotlin)
+    if [ "$(ap_jvm_build)" = gradle ]; then $(ap_gradle) dependencies >/dev/null; else mvn -B -q dependency:resolve; fi
+    ;;
   rust) cargo fetch ;;
   ruby) bundle install --jobs 4 ;;
   csharp) dotnet restore ;;

@@ -32,6 +32,8 @@ jobs:
             os: ubuntu-latest
           - language: php
             os: ubuntu-latest
+          - language: kotlin
+            os: ubuntu-latest
     defaults:
       run:
         working-directory: tests/fixtures/${{ matrix.language }}
@@ -58,6 +60,15 @@ jobs:
           cache: sbt
       - if: matrix.language == 'scala'
         uses: sbt/setup-sbt@v1
+      - if: matrix.language == 'kotlin'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+      - if: matrix.language == 'kotlin'
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: current
       - if: matrix.language == 'php'
         uses: shivammathur/setup-php@v2
         with:
@@ -78,6 +89,8 @@ jobs:
             image: php:8.3-cli
           - language: php
             image: composer:2
+          - language: kotlin
+            image: gradle:9-jdk25
     defaults:
       run:
         shell: bash
