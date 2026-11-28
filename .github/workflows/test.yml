@@ -14,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: tests/lib_test.sh
+      - run: tests/publish_test.sh
 
   languages:
     name: ${{ matrix.language }}

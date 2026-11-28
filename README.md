@@ -6,7 +6,7 @@ The one implementation of Action Platform CI steps. Bash, no dependencies beyond
 |--------|------|-----|
 | `setup.sh` | install dependencies for the language | `AP_LANGUAGE` (default: `platform.toml`), `AP_INSTALL` |
 | `check.sh` | lint + format + tests (`docs` type with `mkdocs.yml`: `mkdocs build --strict`; a `docs` project without it gets its language's checks, or none without a language; python adds mypy when `.code_quality/mypy.ini` exists) | `AP_LANGUAGE`, `AP_TYPE`, `AP_CHECK` (override) |
-| `publish.sh` | build + publish a library for the registry the platform named (python: `poetry publish` with `PYPI_TOKEN`, else `dist/` for trusted publishing; node: `npm publish --provenance`, dist-tag from the registry; rust, ruby, java; go/php: nothing to upload) | `AP_VERSION`, `AP_REGISTRY`, `AP_LANGUAGE` |
+| `publish.sh` | build + publish a library for the registry the platform named (see Publish) | `AP_VERSION`, `AP_REGISTRY`, `AP_LANGUAGE` |
 | `release.sh` | `LAST_VERSION` + version constants from a tag, commit back | `AP_TAG`, `AP_FILES`, `AP_BRANCH`, `AP_GIT_USER`, `AP_GIT_EMAIL` |
 | `conventional-commit.sh` | Conventional Commits 1.0.0 on `AP_BASE..HEAD` | `AP_BASE`, `AP_TYPES` |
 | `gitflow.sh` | rules: `branch`, `commit-msg`, `target`, `protect` — also sourced by the git hooks | `AP_KINDS`, `AP_TYPES`, `AP_PROTECTED` |
@@ -23,6 +23,22 @@ Languages: `python`, `go`, `node`, `php`, `java`, `kotlin`, `rust`, `ruby`, `csh
 | `elixir` | `mix deps.get` | `mix format --check-formatted`, `mix credo --strict` when `mix.exs` lists `:credo`, `mix test` |
 | `swift` | `swift package resolve` | `swift build`, `swift format lint --strict --recursive .` when `.swift-format` exists, `swift test` |
 | `scala` | `sbt update` | `sbt scalafmtCheckAll`, `sbt test` |
+
+## Publish
+
+| Language | Registry | Runs | Credentials |
+|----------|----------|------|-------------|
+| `python` | PyPI, TestPyPI (`AP_REGISTRY=testpypi`) | `poetry build`, `poetry publish` | `PYPI_TOKEN`, else trusted publishing: a PyPI token minted from the CI's OIDC token (GitHub `id-token: write`; GitLab `id_tokens` as `PYPI_ID_TOKEN`, `aud: pypi`) |
+| `node` | npm, dist-tag from `AP_REGISTRY` (`npm-next` → `next`) | `npm run build` when defined, `npm publish --provenance` | `NODE_AUTH_TOKEN`, else npm trusted publishing |
+| `rust` | crates.io | `cargo publish --locked` | `CARGO_REGISTRY_TOKEN` |
+| `ruby` | RubyGems | `gem build`, `gem push` | `GEM_HOST_API_KEY` |
+| `java`, `kotlin` | Maven repository from the build | `mvn deploy`, or Gradle `publish -Pversion=<version>` | the build's own (`settings.xml`, Gradle properties) |
+| `csharp` | NuGet (`NUGET_SOURCE`, default nuget.org) | `dotnet pack`, `dotnet nuget push` | `NUGET_API_KEY` |
+| `elixir` | Hex | `mix hex.publish --yes` | `HEX_API_KEY` |
+| `scala` | Maven Central | `sbt ci-release` with sbt-ci-release, `publishSigned` with sbt-pgp, else `publish` | the plugin's (`SONATYPE_*`, `PGP_*`) |
+| `go` | module proxy | nothing to upload: asks proxy.golang.org for the tag | — |
+| `php` | Packagist | nothing to upload: Packagist reads the tag | — |
+| `swift` | — | not supported: there is no registry; Swift Package Manager resolves the tag | — |
 
 `tests/fixtures/<language>` holds a minimal project per new language; the `Test` workflow runs `setup.sh` and `check.sh` on each.
 
