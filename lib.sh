@@ -35,3 +35,17 @@ ap_php_version() {
   fi
   printf '%s' "${version:-${AP_PHP_DEFAULT:-8.6}}"
 }
+
+ap_jvm_build() {
+  if [ -f pom.xml ]; then
+    printf maven
+  elif [ -f build.gradle.kts ] || [ -f build.gradle ] || [ -f settings.gradle.kts ] || [ -f settings.gradle ]; then
+    printf gradle
+  else
+    printf maven
+  fi
+}
+
+ap_gradle() {
+  if [ -x ./gradlew ]; then printf './gradlew --no-daemon'; else printf 'gradle --no-daemon'; fi
+}

@@ -28,7 +28,9 @@ case "$lang" in
   go)     cmds=('go vet ./...' 'test -z "$(gofmt -l .)"' 'go test ./...') ;;
   node)   cmds=('npm run lint' 'npm test') ;;
   php)    cmds=('composer lint' 'composer analyse' 'composer test') ;;
-  java)   cmds=('mvn -B verify') ;;
+  java|kotlin)
+    if [ "$(ap_jvm_build)" = gradle ]; then cmds=("$(ap_gradle) check"); else cmds=('mvn -B verify'); fi
+    ;;
   rust)   cmds=('cargo fmt --check' 'cargo clippy -- -D warnings' 'cargo test') ;;
   ruby)   cmds=('bundle exec rubocop' 'bundle exec rspec') ;;
   csharp) cmds=('dotnet format --verify-no-changes' 'dotnet build --no-restore' 'dotnet test --no-build') ;;

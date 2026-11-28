@@ -47,8 +47,12 @@ case "$lang" in
     run gem build
     run gem push ./*-"$version".gem
     ;;
-  java)
-    run mvn -B -q -DskipTests deploy
+  java|kotlin)
+    if [ "$(ap_jvm_build)" = gradle ]; then
+      run $(ap_gradle) publish -Pversion="$version"
+    else
+      run mvn -B -q -DskipTests deploy
+    fi
     ;;
   go)
     module=$(go list -m)

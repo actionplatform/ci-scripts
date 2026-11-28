@@ -14,10 +14,11 @@ The one implementation of Action Platform CI steps. Bash, no dependencies beyond
 | `hooks/` | `pre-commit`, `commit-msg`, `pre-push` — bundled in the `action-platform` CLI, installed into `.git/hooks` by `action-platform install` | — |
 | `lib.sh` | `ap_language`, `ap_type` — read `platform.toml` | — |
 
-Languages: `python`, `go`, `node`, `php`, `java`, `rust`, `ruby`, `csharp`, `elixir`, `swift`, `scala`.
+Languages: `python`, `go`, `node`, `php`, `java`, `kotlin`, `rust`, `ruby`, `csharp`, `elixir`, `swift`, `scala`.
 
 | Language | `setup.sh` | `check.sh` |
 |----------|------------|------------|
+| `java`, `kotlin` | Maven (`pom.xml`): `mvn dependency:resolve`; Gradle (`build.gradle[.kts]`, `./gradlew` when present): `dependencies` | `mvn verify`, or Gradle `check` |
 | `csharp` | `dotnet restore` | `dotnet format --verify-no-changes`, `dotnet build`, `dotnet test` |
 | `elixir` | `mix deps.get` | `mix format --check-formatted`, `mix credo --strict` when `mix.exs` lists `:credo`, `mix test` |
 | `swift` | `swift package resolve` | `swift build`, `swift format lint --strict --recursive .` when `.swift-format` exists, `swift test` |
