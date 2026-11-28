@@ -16,3 +16,22 @@ ap_type() {
   fi
   printf '%s' "$type_"
 }
+
+ap_version_ge() {
+  [ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -1)" = "$2" ]
+}
+
+ap_php_version() {
+  local constraint="" version=""
+  if [ -f .php-version ]; then
+    version=$(grep -oE '[0-9]+\.[0-9]+' .php-version | head -1 || true)
+  elif [ -f composer.json ]; then
+    if command -v jq >/dev/null 2>&1; then
+      constraint=$(jq -r '.config.platform.php // .require.php // ""' composer.json)
+    elif command -v php >/dev/null 2>&1; then
+      constraint=$(php -r '$j = json_decode(file_get_contents("composer.json"), true); echo $j["config"]["platform"]["php"] ?? $j["require"]["php"] ?? "";')
+    fi
+    version=$(printf '%s' "$constraint" | grep -oE '[0-9]+\.[0-9]+' | head -1 || true)
+  fi
+  printf '%s' "${version:-${AP_PHP_DEFAULT:-8.6}}"
+}
