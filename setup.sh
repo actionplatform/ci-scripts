@@ -44,7 +44,10 @@ case "$lang" in
   java|kotlin)
     if [ "$(ap_jvm_build)" = gradle ]; then $(ap_gradle) dependencies >/dev/null; else mvn -B -q dependency:resolve; fi
     ;;
-  rust) cargo fetch ;;
+  rust)
+    if command -v rustup >/dev/null; then rustup component add rustfmt clippy >/dev/null; fi
+    cargo fetch
+    ;;
   ruby) bundle install --jobs 4 ;;
   csharp) dotnet restore ;;
   elixir)

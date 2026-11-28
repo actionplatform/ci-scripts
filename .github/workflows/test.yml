@@ -17,86 +17,44 @@ jobs:
       - run: tests/publish_test.sh
 
   languages:
-    name: ${{ matrix.language }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - language: csharp
-            os: ubuntu-latest
-          - language: elixir
-            os: ubuntu-latest
-          - language: swift
-            os: ubuntu-24.04
-          - language: scala
-            os: ubuntu-latest
-          - language: php
-            os: ubuntu-latest
-          - language: kotlin
-            os: ubuntu-latest
-    defaults:
-      run:
-        working-directory: tests/fixtures/${{ matrix.language }}
-    steps:
-      - uses: actions/checkout@v7
-      - if: matrix.language == 'csharp'
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 9.0.x
-      - if: matrix.language == 'elixir'
-        uses: erlef/setup-beam@v1
-        with:
-          elixir-version: "1.18"
-          otp-version: "27"
-      - if: matrix.language == 'swift'
-        uses: vapor/swiftly-action@v0.2
-        with:
-          toolchain: "6.0"
-      - if: matrix.language == 'scala'
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: "17"
-          cache: sbt
-      - if: matrix.language == 'scala'
-        uses: sbt/setup-sbt@v1
-      - if: matrix.language == 'kotlin'
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: "25"
-      - if: matrix.language == 'kotlin'
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: current
-      - if: matrix.language == 'php'
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.3"
-          tools: composer
-      - run: ${{ github.workspace }}/setup.sh
-      - run: ${{ github.workspace }}/check.sh
-
-  images:
-    name: ${{ matrix.image }}
+    name: ${{ matrix.language }} (${{ matrix.image }})
     runs-on: ubuntu-latest
     container: ${{ matrix.image }}
     strategy:
       fail-fast: false
       matrix:
         include:
+          - language: python
+            image: python:3.14
+          - language: node
+            image: node:26
+          - language: go
+            image: golang:1.27
+          - language: java
+            image: maven:3-eclipse-temurin-25
+          - language: kotlin
+            image: gradle:9-jdk25
           - language: php
             image: php:8.3-cli
           - language: php
             image: composer:2
-          - language: kotlin
-            image: gradle:9-jdk25
+          - language: ruby
+            image: ruby:4.0
+          - language: rust
+            image: rust:1
+          - language: csharp
+            image: mcr.microsoft.com/dotnet/sdk:10.0
+          - language: elixir
+            image: elixir:1.20
+          - language: swift
+            image: swift:6.4
+          - language: scala
+            image: sbtscala/scala-sbt:eclipse-temurin-25.0.5_8_1.13.1_3.10.1
     defaults:
       run:
         shell: bash
         working-directory: tests/fixtures/${{ matrix.language }}
     steps:
       - uses: actions/checkout@v7
-      - run: "$GITHUB_WORKSPACE/setup.sh"
-      - run: "$GITHUB_WORKSPACE/check.sh"
+      - run: '"$GITHUB_WORKSPACE/setup.sh"'
+      - run: '"$GITHUB_WORKSPACE/check.sh"'
