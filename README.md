@@ -43,7 +43,9 @@ Languages: `python`, `go`, `node`, `php`, `java`, `kotlin`, `rust`, `ruby`, `csh
 `tests/fixtures/<language>` holds a minimal project per new language; the `Test` workflow runs `setup.sh` and `check.sh` on each.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/actionplatform/ci-scripts/v1/check.sh | bash
+mkdir -p .ap
+curl -fsSL https://github.com/actionplatform/ci-scripts/archive/refs/tags/v1.tar.gz | tar -xz -C .ap --strip-components=1
+.ap/setup.sh && .ap/check.sh
 ```
 
 Tag `vX.Y.Z`; `v1` floats to the latest.

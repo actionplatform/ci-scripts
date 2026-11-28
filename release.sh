@@ -6,10 +6,17 @@ set -euo pipefail
 tag="${AP_TAG:?set AP_TAG (vX.Y.Z)}"
 version="${tag#v}"
 branch="${AP_BRANCH:-main}"
+if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.+-]+)?$'; then
+  echo "error: $tag is not vX.Y.Z" >&2
+  exit 1
+fi
 
 echo "$version" > LAST_VERSION
-for f in ${AP_FILES:-}; do
-  [ -f "$f" ] || continue
+read -r -a candidates <<< "${AP_FILES:-}"
+files=()
+for f in ${candidates[@]+"${candidates[@]}"}; do
+  [ -f "$f" ] || { echo "skip $f: not found"; continue; }
+  files+=("$f")
   sed -i.bak -E "s/^(version *= *)\"[^\"]*\"/\1\"$version\"/" "$f"
   sed -i.bak -E "s/^(__version__ *= *)\"[^\"]*\"/\1\"$version\"/" "$f"
   sed -i.bak -E "s/(VERSION *= *)\"[^\"]*\"/\1\"$version\"/" "$f"
@@ -20,7 +27,7 @@ done
 
 git config user.name "${AP_GIT_USER:-ci-bot}"
 git config user.email "${AP_GIT_EMAIL:-ci-bot@users.noreply.github.com}"
-git add LAST_VERSION ${AP_FILES:-}
+git add LAST_VERSION ${files[@]+"${files[@]}"}
 git commit -m "chore(release): $version" || { echo "nothing to commit"; exit 0; }
 git push origin "HEAD:$branch"
 echo "version=$version"
