@@ -29,7 +29,7 @@ Every CI system re-implements the same steps: install the toolchain, lint, test,
 | `gitflow.sh` | rules: `branch`, `commit-msg`, `target`, `protect` — also sourced by the git hooks | `AP_KINDS`, `AP_TYPES`, `AP_PROTECTED` |
 | `gitflow-pr.sh` | CI: head branch name + merge target | `AP_HEAD`, `AP_BASE`, `AP_HAS_DEVELOP`, `AP_DEFAULT_BRANCH` |
 | `hooks/` | `pre-commit`, `commit-msg`, `pre-push` — bundled in the `action-platform` CLI, installed into `.git/hooks` by `action-platform install` | — |
-| `lib.sh` | `ap_language`, `ap_type` (read `platform.toml`), `ap_php_version`, `ap_version_ge`, `ap_jvm_build`, `ap_gradle` | `AP_PHP_DEFAULT` |
+| `lib.sh` | `ap_language`, `ap_type` (read `platform.toml`), `ap_php_pinned`, `ap_php_version`, `ap_version_ge`, `ap_jvm_build`, `ap_gradle` | `AP_PHP_DEFAULT` |
 
 ## Use it
 
@@ -68,7 +68,7 @@ The language comes from `platform.toml`, or from `AP_LANGUAGE`. You rarely call 
 | `swift` | `swift package resolve` | `swift build`, `swift format lint --strict --recursive .` when `.swift-format` exists, `swift test` | `swift:6.4` |
 | `scala` | `sbt update` | `sbt scalafmtCheckAll`, `sbt test` | `sbtscala/scala-sbt:eclipse-temurin-25.0.5_8_1.13.1_3.10.1` |
 
-PHP version: `.php-version`, else composer.json `config.platform.php`, else the lower bound of `require.php`, else 8.6 (`AP_PHP_DEFAULT`). `setup.sh` fails when the runtime is older and names the image to use (`php:<version>-cli`).
+PHP version: `.php-version`, else composer.json `config.platform.php`, else the lower bound of `require.php`. `setup.sh` fails when the runtime is older than that and names the image to use (`php:<version>-cli`); with nothing pinned it uses the PHP the runtime has. `ap_php_version` (the version a toolchain installer should ask for) falls back to 8.6 (`AP_PHP_DEFAULT`).
 
 ## Publish
 
