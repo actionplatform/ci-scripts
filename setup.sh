@@ -31,10 +31,10 @@ case "$lang" in
   go)   go mod download ;;
   node) if [ -f package-lock.json ]; then npm ci; else npm install; fi ;;
   php)
-    want=$(ap_php_version)
     have=$(php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;')
-    echo "php: project needs $want, runtime is $have"
-    if ! ap_version_ge "$have" "$want"; then
+    want=$(ap_php_pinned)
+    echo "php: project needs ${want:-nothing pinned}, runtime is $have"
+    if [ -n "$want" ] && ! ap_version_ge "$have" "$want"; then
       echo "error: PHP $have is older than $want (.php-version or composer.json): use PHP $want, e.g. the image php:$want-cli" >&2
       exit 1
     fi

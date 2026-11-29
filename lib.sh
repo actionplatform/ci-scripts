@@ -21,7 +21,7 @@ ap_version_ge() {
   [ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -1)" = "$2" ]
 }
 
-ap_php_version() {
+ap_php_pinned() {
   local constraint="" version=""
   if [ -f .php-version ]; then
     version=$(grep -oE '[0-9]+\.[0-9]+' .php-version | head -1 || true)
@@ -33,7 +33,13 @@ ap_php_version() {
     fi
     version=$(printf '%s' "$constraint" | grep -oE '[0-9]+\.[0-9]+' | head -1 || true)
   fi
-  printf '%s' "${version:-${AP_PHP_DEFAULT:-8.6}}"
+  printf '%s' "$version"
+}
+
+ap_php_version() {
+  local pinned
+  pinned=$(ap_php_pinned)
+  printf '%s' "${pinned:-${AP_PHP_DEFAULT:-8.6}}"
 }
 
 ap_jvm_build() {
