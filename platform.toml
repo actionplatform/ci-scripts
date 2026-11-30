@@ -1,0 +1,13 @@
+[project]
+name = "ci-scripts"
+type = "automation"
+ci = "github"
+language = "shell"
+
+[source_host]
+kind = "github"
+repo = "actionplatform/ci-scripts"
+
+[release]
+strategy = "semver"
+changelog = "conventional"
