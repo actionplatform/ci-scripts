@@ -16,6 +16,7 @@ jobs:
       - run: tests/lib_test.sh
       - run: tests/publish_test.sh
       - run: tests/release_test.sh
+      - run: tests/conventional_commit_test.sh
 
   languages:
     name: ${{ matrix.language }} (${{ matrix.image }})
