@@ -11,3 +11,8 @@ repo = "actionplatform/ci-scripts"
 [release]
 strategy = "semver"
 changelog = "conventional"
+
+[[scopes]]
+name = "prod"
+kind = "library"
+criticality = "high"
