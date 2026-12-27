@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.3 — 2026-12-27
+
+### Bug Fixes
+- **commit-lint:** accept the Dependabot co-author trailer (#45) (#46)
+
 ## v0.5.2 — 2026-12-20
 
 ### Bug Fixes
