@@ -12,4 +12,4 @@ curl -fsSL https://github.com/actionplatform/ci-scripts/archive/refs/tags/v1.tar
 
 ## Commit lint
 
-`conventional-commit.sh` checks every commit in `AP_BASE..HEAD` for Conventional Commits and fails on any commit message that mentions AI or an AI tool or carries an AI `Co-Authored-By` trailer. The trailer GitHub adds for Dependabot passes; any other bot co-author fails.
+`conventional-commit.sh` checks every commit in `AP_BASE..HEAD` for Conventional Commits and fails on any commit message that mentions AI or an AI tool or carries an AI `Co-Authored-By` trailer. The trailer GitHub adds for Dependabot passes; any other bot co-author fails. Email addresses are not read for these words, so a person at a `.ai` domain passes; the known addresses AI tools sign with, such as a vendor's noreply address, still fail.
