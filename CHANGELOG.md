@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.4 — 2026-12-27
+
+### Bug Fixes
+- **commit-lint:** ignore email addresses in the AI mention rule (#48) (#49)
+
 ## v0.5.3 — 2026-12-27
 
 ### Bug Fixes
