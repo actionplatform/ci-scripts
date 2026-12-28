@@ -52,11 +52,14 @@ jobs:
             image: swift:6.4
           - language: scala
             image: sbtscala/scala-sbt:eclipse-temurin-25.0.5_8_1.13.1_3.10.1
+    env:
+      AP_LANGUAGE: ${{ matrix.language }}
     defaults:
       run:
         shell: bash
         working-directory: tests/fixtures/${{ matrix.language }}
     steps:
       - uses: actions/checkout@v7
+      - run: rm platform.toml
       - run: '"$GITHUB_WORKSPACE/setup.sh"'
       - run: '"$GITHUB_WORKSPACE/check.sh"'

@@ -10,7 +10,7 @@ mkdocs=false
 [ "$type_" = "docs" ] && [ -f mkdocs.yml ] && mkdocs=true
 
 if [ -z "${AP_CHECK:-}" ] && [ -z "$lang" ] && [ "$mkdocs" = false ]; then
-  echo "no language in platform.toml and no mkdocs.yml: nothing to check"
+  echo "no language (set AP_LANGUAGE): nothing to check"
   exit 0
 fi
 

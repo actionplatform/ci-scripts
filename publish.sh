@@ -118,7 +118,7 @@ case "$lang" in
     echo "swift: publishing to a registry is not supported; Swift Package Manager resolves the tag v$version from the repository"
     ;;
   *)
-    echo "error: no publish step for language ${lang:-none}" >&2
+    echo "error: no publish step for language ${lang:-none (set AP_LANGUAGE)}" >&2
     exit 1
     ;;
 esac
