@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.5 — 2026-12-28
+
+### Bug Fixes
+- take the language and the type from the environment (#53) (#54)
+
+### Chores
+- **platform:** remove platform.toml (#51) (#52)
+
 ## v0.5.4 — 2026-12-27
 
 ### Bug Fixes
